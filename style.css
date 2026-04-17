@@ -1,0 +1,434 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: black;
+    padding: 15px;
+    font-size: 22px;
+    color: #e50914;
+    font-weight: bold;
+}
+
+/* SEARCH */
+.search-box {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px;
+    background: #e50914;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* MOVIE ROW */
+#movies, #recommendations {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 20px;
+}
+
+/* CARD */
+.movie {
+    min-width: 200px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.movie:hover {
+    transform: scale(1.1);
+}
+
+/* IMAGE */
+.movie img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* CONTENT */
+.movie-content {
+    padding: 10px;
+    text-align: center;
+}
+
+/* LOADER */
+.loader {
+    display: none;
+    border: 6px solid #333;
+    border-top: 6px solid red;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+html {
+    scroll-behavior: smooth;
+}
+/* 🔥 Overlay Loader */
+#overlay-loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 6px solid #333;
+    border-top: 6px solid #e50914;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Fade animation */
+.fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: #111;
+    margin: 5% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal img {
+    width: 200px;
+    margin-bottom: 10px;
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
+.trailer-btn {
+    background: red;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+#trailerContainer iframe {
+    width: 100%;
+    height: 300px;
+    margin-top: 10px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: #111;
+    color: white;
+    margin: 5% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal img {
+    width: 200px;
+    margin-bottom: 10px;
+}
+/* 🔥 MODAL BACKGROUND */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+}
+
+/* 🔥 MAIN CONTAINER */
+.modal-content {
+    background: #111;
+    width: 80%;
+    max-width: 900px;
+    margin: 5% auto;
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+    animation: fadeIn 0.4s ease;
+}
+
+/* 🔥 FLEX LAYOUT */
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+/* LEFT SIDE */
+.modal-left img {
+    width: 220px;
+    border-radius: 10px;
+}
+
+/* RIGHT SIDE */
+.modal-right {
+    flex: 1;
+}
+
+/* TITLE */
+.modal-right h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* TEXT */
+.modal-right p {
+    margin: 8px 0;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+/* RATING */
+#modalRating {
+    color: gold;
+    font-size: 18px;
+}
+
+/* TRAILER BUTTON */
+.trailer-btn {
+    background: #e50914;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.trailer-btn:hover {
+    background: #ff1f2e;
+}
+
+/* CLOSE BUTTON */
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* TRAILER AREA */
+#trailerContainer iframe {
+    width: 100%;
+    height: 350px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+.modal {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+/* 🔥 MODAL BASE */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* 🔥 SHOW MODAL */
+.modal.show {
+    display: block;
+    opacity: 1;
+}
+
+/* 🎬 MODAL CONTENT ANIMATION */
+.modal-content {
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+/* 🎬 MOVIE CARD */
+.movie {
+    position: relative;
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* IMAGE */
+.movie img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* HOVER EFFECT */
+.movie:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+/* INFO OVERLAY */
+.movie-content {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* SHOW ON HOVER */
+.movie:hover .movie-content {
+    opacity: 1;
+}
+
+/* TITLE */
+.movie-content h4 {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* BUTTON */
+.movie-content button {
+    margin-top: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    background: red;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.not-found {
+    text-align: center;
+    color: white;
+    margin: 30px 0;
+}
+.not-found {
+    text-align: center;
+    color: white;
+    margin: 30px 0;
+}
+/* ❌ NOT FOUND UI */
+.not-found-container {
+    text-align: center;
+    margin: 40px 0 20px;
+    color: white;
+}
+
+.not-found-container h2 {
+    font-size: 28px;
+    color: #ff4c4c;
+}
+
+.not-found-container p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+/* 🎬 SUGGESTION ROW */
+#suggestions {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 20px;
+}
+
+/* optional scroll styling */
+#suggestions::-webkit-scrollbar {
+    height: 6px;
+}
+#suggestions::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+/* CENTERED MESSAGE */
+.not-found-center {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.not-found-center h2 {
+    color: #ff4c4c;
+    font-size: 28px;
+}
+
+.not-found-center p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+/* SUGGEST TITLE */
+.suggest-title {
+    margin-left: 20px;
+    color: white;
+}

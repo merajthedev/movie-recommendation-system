@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔥 LOADER -->
+<div id="overlay-loader" style="display:none;">
+    <div class="spinner"></div>
+</div>
+
+<!-- 🎬 HEADER -->
+<header>
+    🎬 Movie Recommender
+</header>
+
+<!-- 🔍 SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search movie...">
+    <button onclick="searchMovie()">Search</button>
+</div>
+<div id="searchMessage"></div>
+<!-- 🎬 TRENDING -->
+<h2>🔥 Trending Movies</h2>
+<div id="movies" class="movie-row"></div>
+
+<!-- 🎯 RECOMMENDATION -->
+<h2>🎯 Recommended For You</h2>
+<div id="recommendations" class="movie-row"></div>
+
+<!-- 🎬 MODAL -->
+<div id="movieModal" class="modal">
+    <div class="modal-content">
+
+        <!-- CLOSE BUTTON -->
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <div class="modal-body">
+
+            <!-- LEFT: POSTER -->
+            <div class="modal-left">
+                <img id="modalPoster" src="" alt="Movie Poster">
+            </div>
+
+            <!-- RIGHT: DETAILS -->
+            <div class="modal-right">
+                <h1 id="modalTitle"></h1>
+
+                <p id="modalGenre"></p>
+
+                <p id="modalPlot"></p>
+
+                <p id="modalRating"></p>
+
+                <button onclick="playTrailer()" class="trailer-btn">
+                    ▶ Play Trailer
+                </button>
+            </div>
+
+        </div>
+
+        <!-- 🎥 TRAILER -->
+        <div id="trailerContainer"></div>
+
+    </div>
+</div>
+
+<!-- JS (IMPORTANT: keep at bottom) -->
+<script src="script.js"></script>
+
+</body>
+</html>
